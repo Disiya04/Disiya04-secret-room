@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Room Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="login-container" id="loginScreen">
+        <div class="login-box">
+            <i class="fa-solid fa-user-lock whatsapp-icon" style="color: #e74c3c;"></i>
+            <h2>Join Private Secret Room</h2>
+            
+            <input type="text" id="usernameInput" placeholder="Your Name...">
+            <input type="text" id="roomInput" placeholder="Secret Room Code (e.g. 7788)..." onkeypress="checkLoginEnter(event)">
+            
+            <button onclick="joinChat()">Connect Securely</button>
+        </div>
+    </div>
+
+    <div class="chat-container" id="chatScreen" style="display: none;">
+        <div class="chat-header">
+            <div class="user-info">
+                <div class="group-avatar" style="background-color: #e74c3c;"><i class="fa-solid fa-key"></i></div>
+                <div>
+                    <h2 id="roomTitle">Room: Loading...</h2>
+                    <p id="status"><i class="fa-solid fa-circle" style="color: #2ecc71; font-size: 10px;"></i> Encrypted P2P Connection</p>
+                </div>
+            </div>
+            <div class="header-icons">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+            </div>
+
+        <div class="input-area">
+            <div class="input-wrapper">
+                <i class="fa-regular fa-face-smile icon-btn"></i>
+                <input type="text" id="msgInput" placeholder="Type a secret message..." onkeypress="checkEnter(event)">
+            </div>
+            <button class="send-btn" style="background-color: #e74c3c;" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
